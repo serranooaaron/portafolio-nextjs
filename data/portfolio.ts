@@ -12,6 +12,9 @@ export type Project = {
   name: string;
   date: string; // YYYY-MM
   summary: string;
+  // Trabajos en grupo: quién hizo qué, en una línea. Los nombres de
+  // compañeros van solo si aceptaron aparecer.
+  context?: string;
   highlights: string[]; // tres como máximo: lo demás va en el README del repo
   stack: string[];
   image: string; // captura real en public/proyectos, con datos de prueba
@@ -123,6 +126,27 @@ export const projects: Project[] = [
     imageAlt: "Página de inicio de Tienda Gamer, con un micrófono destacado y el acceso al catálogo",
     repo: `https://github.com/${GITHUB_USER}/tienda-gamer`,
     demo: "https://tienda-gamer-fij2.onrender.com/",
+    featured: true,
+  },
+  {
+    slug: "sistema-experto-fitness",
+    name: "Asistente Experto en Entrenamiento y Nutrición",
+    date: "2026-12",
+    summary:
+      "Sistema experto que arma un plan de entrenamiento y alimentación a partir del perfil de la persona y explica por qué toma cada decisión.",
+    context:
+      "Trabajo en grupo para Análisis de Datos II (UNICABA, 2026). Partí del repositorio que armó un compañero y lo amplié: reglas nuevas, rutina semanal, PDF, sueño y estrés, pruebas y CI.",
+    highlights: [
+      "Motor de 41 reglas con encadenamiento hacia adelante y una traza que explica cada decisión",
+      "Rutina semanal que reemplaza ejercicios por lesión de lumbar, hombro, rodilla o muñeca, y pautas para celiaquía, dieta vegetariana o vegana e intolerancia a la lactosa",
+      "Ajuste por sueño y estrés, plan descargable en PDF y 71 pruebas en CI con Python 3.14 y 3.15",
+    ],
+    stack: ["Python", "experta", "Streamlit", "Pandas", "ReportLab", "GitHub Actions"],
+    image: "/proyectos/sistema-experto-fitness.webp",
+    imageAlt:
+      "Asistente Experto con el perfil cargado en la barra lateral y el plan generado: calorías, macronutrientes y esquema de entrenamiento",
+    repo: `https://github.com/${GITHUB_USER}/sistema-experto-fitness`,
+    demo: "https://se-fitness.streamlit.app",
     featured: true,
   },
 ];
